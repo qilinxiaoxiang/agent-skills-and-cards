@@ -29,21 +29,31 @@ def main() -> None:
     results = runner.run(
         [
             Task("one", "summarize", {"title": "Orbit", "text": "Objects continually fall."}),
-            Task("two", "summarize", {"title": "Index", "text": "Indexes trade writes for reads."}, resource="demo-output"),
+            Task(
+                "two",
+                "summarize",
+                {"title": "Index", "text": "Indexes trade writes for reads."},
+                resource="demo-output",
+            ),
             Task("three", "transient", {"value": "recovered"}, resource="demo-output"),
         ],
         {"summarize": summarize, "transient": transient},
     )
-    memory = LocalMemory(workdir / "memory.sqlite")
-    memory.add(
-        item_id="operator-shift",
-        title="Operator shift",
-        body="People decide, agents execute, code protects state, and interfaces support review.",
-        source="synthetic-demo",
-    )
+    with LocalMemory(workdir / "memory.sqlite") as memory:
+        memory.add(
+            item_id="operator-shift",
+            title="Operator shift",
+            body="People decide, agents execute, code protects state, and interfaces support review.",
+            source="synthetic-demo",
+        )
+        memory_results = memory.search("agents AND review")
     print(
         json.dumps(
-            {"results": runner.as_json(results), "memory": memory.search("agents AND review")},
+            {"results": runner.as_json(results), "memory": memory_results},
             indent=2,
         )
     )
+
+
+if __name__ == "__main__":
+    main()

@@ -1,6 +1,6 @@
 ---
-name: public-video-report
-description: Turn one public-domain or synthetic video transcript into a sourced briefing.
+name: youtube-report
+description: Turn one public-domain or synthetic video transcript into a decision-oriented briefing with timestamped claims and separated inference. Use when a transcript must become a concise, reviewable report without copying long passages.
 ---
 
 # Public video report

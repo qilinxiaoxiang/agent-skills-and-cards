@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lecture PDF Explainer"
+  short_description: "Explain slides with page-linked evidence"
+  default_prompt: "Use $lecture-pdf to turn this public or synthetic lecture PDF into a source-bound learning page."

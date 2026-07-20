@@ -1,0 +1,4 @@
+interface:
+  display_name: "Evidence-Grounded Job Pack"
+  short_description: "Build reviewed, source-backed job materials"
+  default_prompt: "Use $build-evidence-grounded-job-pack to turn this job description and evidence set into a reviewed local material pack."

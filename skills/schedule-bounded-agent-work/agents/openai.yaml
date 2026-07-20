@@ -1,0 +1,4 @@
+interface:
+  display_name: "Schedule Bounded Agent Work"
+  short_description: "Create safe, verifiable recurring agent jobs"
+  default_prompt: "Use $schedule-bounded-agent-work to create and verify a bounded recurring job for this workflow."

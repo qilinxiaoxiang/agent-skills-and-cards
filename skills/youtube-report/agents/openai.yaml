@@ -1,0 +1,4 @@
+interface:
+  display_name: "YouTube Report"
+  short_description: "Build a timestamped decision briefing"
+  default_prompt: "Use $youtube-report to turn this public or synthetic transcript into a sourced decision briefing."

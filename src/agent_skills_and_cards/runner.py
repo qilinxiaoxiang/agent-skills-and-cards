@@ -18,6 +18,16 @@ class Task:
     resource: str | None = None
     max_attempts: int = 2
 
+    def __post_init__(self) -> None:
+        if not self.id.strip():
+            raise ValueError("task id is required")
+        if not self.kind.strip():
+            raise ValueError("task kind is required")
+        if self.resource is not None and not self.resource.strip():
+            raise ValueError("resource must be non-empty when provided")
+        if self.max_attempts < 1:
+            raise ValueError("max_attempts must be positive")
+
 
 @dataclass(frozen=True)
 class Result:

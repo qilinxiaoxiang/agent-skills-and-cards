@@ -18,6 +18,15 @@ class LocalMemory:
         )
         self.conn.commit()
 
+    def close(self) -> None:
+        self.conn.close()
+
+    def __enter__(self) -> LocalMemory:
+        return self
+
+    def __exit__(self, *_args) -> None:
+        self.close()
+
     def add(self, *, item_id: str, title: str, body: str, source: str) -> None:
         if not all(value.strip() for value in (item_id, title, body, source)):
             raise ValueError("memory id, title, body, and source are required")
@@ -37,6 +46,8 @@ class LocalMemory:
     def search(self, query: str, limit: int = 5) -> list[dict]:
         if not query.strip():
             return []
+        if limit < 1:
+            raise ValueError("limit must be positive")
         rows = self.conn.execute(
             """SELECT id,title,body,source,created_at,bm25(memory) AS rank
                FROM memory WHERE memory MATCH ? ORDER BY rank LIMIT ?""",

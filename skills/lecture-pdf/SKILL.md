@@ -1,6 +1,6 @@
 ---
-name: public-lecture-explainer
-description: Explain a public-domain or synthetic lecture PDF as a source-bound learning page.
+name: lecture-pdf
+description: Explain a public-domain or synthetic lecture PDF as a source-bound learning page with page-linked claims, a concept map, and a synthetic exercise. Use when turning lecture slides into accessible study material without redistributing copyrighted content.
 ---
 
 # Public lecture explainer

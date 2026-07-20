@@ -2,6 +2,8 @@ import json
 import threading
 import time
 
+import pytest
+
 from agent_skills_and_cards import BoundedRunner, Task
 
 
@@ -64,3 +66,17 @@ def test_retry_and_terminal_failure_are_recorded(tmp_path):
     events = [json.loads(line) for line in log.read_text().splitlines()]
     assert len(events) == 3
     assert events[-1]["terminal"] is True
+
+
+@pytest.mark.parametrize(
+    ("kwargs", "message"),
+    [
+        ({"id": "", "kind": "work", "payload": {}}, "task id"),
+        ({"id": "one", "kind": "", "payload": {}}, "task kind"),
+        ({"id": "one", "kind": "work", "payload": {}, "resource": ""}, "resource"),
+        ({"id": "one", "kind": "work", "payload": {}, "max_attempts": 0}, "max_attempts"),
+    ],
+)
+def test_task_rejects_invalid_execution_contracts(kwargs, message):
+    with pytest.raises(ValueError, match=message):
+        Task(**kwargs)
