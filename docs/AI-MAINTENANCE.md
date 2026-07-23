@@ -21,6 +21,8 @@ schedule maintenance for this repository. `README.md` is the human-facing produc
 
 ## Source-of-truth map
 
+- `docs/CONTROL-LAYERS.md` — portable control-layer concepts and current
+  host-specific mappings.
 - `skills/*/SKILL.md` — task trigger, procedure, inputs, outputs, and task-specific hard gates.
 - `skills/*/agents/openai.yaml` — optional UI metadata; it must stay consistent with the skill.
 - `cards/*.md` — one role's goal, context, responsibilities, output, and stopping boundary.

@@ -65,7 +65,10 @@ def test_retry_and_terminal_failure_are_recorded(tmp_path):
     assert results[1].status == "failed" and results[1].attempts == 2
     events = [json.loads(line) for line in log.read_text().splitlines()]
     assert len(events) == 3
-    assert events[-1]["terminal"] is True
+    events_by_task_and_attempt = {(event["task_id"], event["attempt"]): event for event in events}
+    assert events_by_task_and_attempt[("flaky", 1)]["terminal"] is False
+    assert events_by_task_and_attempt[("broken", 1)]["terminal"] is False
+    assert events_by_task_and_attempt[("broken", 2)]["terminal"] is True
 
 
 @pytest.mark.parametrize(

@@ -35,6 +35,9 @@ extend.
   privacy, and the synthetic demo. [`docs/AI-MAINTENANCE.md`](docs/AI-MAINTENANCE.md) tells another
   AI how to start, change, verify, schedule, and iterate on the repository.
 
+For the conceptual map behind those pieces, see
+[`Rules, Skills, Memory, Agent Cards, and Hooks`](docs/CONTROL-LAYERS.md).
+
 ## Quick start
 
 Requirements: Python 3.11 or newer. The runtime uses only the Python standard library; development
